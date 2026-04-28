@@ -2,12 +2,12 @@ import * as readline from "readline";
 import { getCommands } from "./command.js";
 import { CLICommand, State, initState } from "./state.js";
 
-export function startREPL() {
+export async function startREPL() {
     let state = initState();
 
     state.rl.prompt();
 
-    state.rl.on("line", (input: string) => {
+    state.rl.on("line", async (input: string) => {
         let inputWords = cleanInput(input);
 
         if(inputWords.length === 0) {
@@ -22,7 +22,8 @@ export function startREPL() {
                 if(command === undefined) {
                     console.log("Unknown command");
                 } else {
-                    command.callback(state);
+                    // TODO: try-catch
+                    await command.callback(state);
                 }
             } catch (e) {
                 console.log(e);
