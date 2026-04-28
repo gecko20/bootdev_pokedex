@@ -1,21 +1,17 @@
 import * as readline from "readline";
-import { CLICommand, getCommands } from "./command.js";
-
+import { getCommands } from "./command.js";
+import { CLICommand, State, initState } from "./state.js";
 
 export function startREPL() {
-    let rl = readline.createInterface({
-        input: process.stdin,
-        output: process.stdout,
-        prompt: "Pokedex > "
-    });
+    let state = initState();
 
-    rl.prompt();
+    state.rl.prompt();
 
-    rl.on("line", (input: string) => {
+    state.rl.on("line", (input: string) => {
         let inputWords = cleanInput(input);
 
         if(inputWords.length === 0) {
-            rl.prompt();
+            state.rl.prompt();
         } else {
             //console.log(`Your command was: ${inputWords[0]}`);
             const availableCommands = getCommands();
@@ -26,14 +22,14 @@ export function startREPL() {
                 if(command === undefined) {
                     console.log("Unknown command");
                 } else {
-                    command.callback(availableCommands);
+                    command.callback(state);
                 }
             } catch (e) {
                 console.log(e);
             }
             
 
-            rl.prompt();
+            state.rl.prompt();
         }
     });
 
