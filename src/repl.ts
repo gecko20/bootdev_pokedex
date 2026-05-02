@@ -23,7 +23,7 @@ export async function startREPL() {
                     console.log("Unknown command");
                 } else {
                     // TODO: try-catch for network errors
-                    await command.callback(state);
+                    await command.callback(state, ...inputWords.slice(1));
                 }
             } catch (e) {
                 console.log(e);
