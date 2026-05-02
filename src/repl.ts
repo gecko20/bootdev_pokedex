@@ -13,7 +13,6 @@ export async function startREPL() {
         if(inputWords.length === 0) {
             state.rl.prompt();
         } else {
-            //console.log(`Your command was: ${inputWords[0]}`);
             const availableCommands = getCommands();
 
             try {
