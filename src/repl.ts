@@ -22,7 +22,7 @@ export async function startREPL() {
                 if(command === undefined) {
                     console.log("Unknown command");
                 } else {
-                    // TODO: try-catch
+                    // TODO: try-catch for network errors
                     await command.callback(state);
                 }
             } catch (e) {

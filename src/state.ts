@@ -25,6 +25,6 @@ export function initState(): State {
             prompt: "Pokedex > "
         }),
         commandsRegistry: getCommands(),
-        pokeAPI: new PokeAPI(),
+        pokeAPI: new PokeAPI(2000),
     }
 }
